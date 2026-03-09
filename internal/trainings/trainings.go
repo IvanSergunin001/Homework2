@@ -83,14 +83,14 @@ func (t Training) ActionInfo() (string, error) {
 		if err != nil {
 			return "", ErrCalories
 		}
-		report := fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n", t.TrainingType, t.Duration, distance, meanSpeed, caloriesCount)
+		report := fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n", t.TrainingType, t.Duration.Hours(), distance, meanSpeed, caloriesCount)
 		return report, nil
 	case "Бег":
 		caloriesCount, err := spentenergy.RunningSpentCalories(t.Steps, t.Personal.Weight, t.Personal.Height, t.Duration) 
 		if err != nil {
 			return "", ErrCalories
 		}
-		report := fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n", t.TrainingType, t.Duration, distance, meanSpeed, caloriesCount)
+		report := fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n", t.TrainingType, t.Duration.Hours(), distance, meanSpeed, caloriesCount)
 		return report, nil
 	default:
 		return "", ErrIncorrectSportType

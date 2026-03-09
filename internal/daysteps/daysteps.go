@@ -75,6 +75,6 @@ func (ds DaySteps) ActionInfo() (string, error) {
 	if err != nil{
 		return "", ErrCalories
 	}
-	result := fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.", ds.Steps, distance, caloriesCount)
+	result := fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n", ds.Steps, distance, caloriesCount)
 	return result, nil
 }
