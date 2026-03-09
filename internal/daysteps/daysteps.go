@@ -46,7 +46,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 
 	stepCount, err := strconv.Atoi(words[0])
 	if err != nil{
-		return ErrTypeChange
+		return fmt.Errorf("ошибка преобразования в число: %w", err)
 	}
 
 	if stepCount <= 0 {
@@ -55,7 +55,7 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	
 	walkTime, err := time.ParseDuration(words[1]) 
 	if err != nil {
-		return ErrTypeChange
+		return fmt.Errorf("ошибка преобразования в тип время: %w", err)
 	}
 
 	if walkTime <= 0 {

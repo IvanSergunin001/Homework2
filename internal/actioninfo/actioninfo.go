@@ -2,6 +2,7 @@ package actioninfo
 
 import (
 	"log"
+	"fmt"
 )
 
 type DataParser interface {
@@ -10,15 +11,19 @@ type DataParser interface {
 }
 
 func Info(dataset []string, dp DataParser) {
+	var stringWithInfo string
 	for _, v := range dataset {
 		err := dp.Parse(v)
 		if err != nil{
 			log.Println("текст", err)
+			continue
 		}
 
-		_, err = dp.ActionInfo()
+		stringWithInfo, err = dp.ActionInfo()
 		if err != nil {
 			log.Println("текст", err)
+			continue
 		}
 	}
+	fmt.Println(stringWithInfo)
 }
